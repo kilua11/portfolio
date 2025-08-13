@@ -1,0 +1,345 @@
+:root {
+  --primary-color: #64ffda;
+  --secondary-color: #ccd6f6;
+  --text-color: #8892b0;
+  --background-color: #0a192f;
+  --accent-color: #58e1d5;
+  --font-mulish: "Mulish", sans-serif;
+}
+
+/* Общие стили */
+@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&display=swap");
+
+body::-webkit-scrollbar {
+  width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0 5vw; /* Более адаптивные отступы */
+  font-family: var(--font-mulish);
+  font-weight: 400;
+  font-size: 18px; /* Немного больше для читабельности */
+  line-height: 1.6;
+  letter-spacing: 0.1em; /* Меньше для лучшей читаемости */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--secondary-color);
+}
+
+img {
+  object-fit: contain;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease-in-out;
+}
+
+a:hover {
+  color: var(--primary-color);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+  width: 100%;
+}
+
+.main-list {
+  display: flex;
+  gap: 80px;
+}
+
+.list-item__link {
+  position: relative;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.list-item__link::after {
+  position: absolute;
+  content: "";
+  border-radius: 10px;
+  width: 0;
+  height: 3px;
+  bottom: -12px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease-in-out;
+}
+
+.list-item__link:hover::after {
+  width: 100%;
+}
+
+/* Home Section */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 10vw;
+  text-align: center;
+  gap: 20px;
+}
+
+.home__title {
+  font-size: clamp(3rem, 8vw, 5rem); /* Адаптивный размер */
+  letter-spacing: 0.2em;
+  color: var(--primary-color);
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.home__subtitle {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* About Section */
+.about {
+  margin-bottom: 150px;
+}
+
+.section-title { /* Единый класс для заголовков */
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: 60px;
+  position: relative;
+  width: fit-content;
+}
+
+.section-title::after {
+  position: absolute;
+  content: "";
+  border-radius: 10px;
+  width: 60%;
+  height: 2px;
+  bottom: -15px;
+  background: var(--secondary-color);
+}
+
+.info-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+.info-block__text {
+  width: 50%;
+}
+
+.info-block__img {
+  align-self: center;
+  border-radius: 15px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Skills Section */
+.skills {
+  margin-bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.skills-list {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.skill:hover {
+  transform: translateY(-10px);
+}
+
+.skill__info {
+  width: 150px;
+}
+
+.skill__button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--secondary-color);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.skill__button:hover {
+  color: var(--primary-color);
+}
+
+/* Project Section */
+.project {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 150px;
+}
+
+.project__img{
+  border-radius: 15px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project__link {
+  font-size: 1.25rem;
+  font-weight: 700;
+  position: relative;
+  color: var(--secondary-color);
+}
+
+.project__link::after {
+  position: absolute;
+  content: "";
+  border-radius: 10px;
+  width: 0;
+  height: 3px;
+  bottom: -8px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease-in-out;
+}
+
+.project__link:hover::after {
+  width: 100%;
+}
+
+
+/* Feedback Section */
+.feedback {
+  margin-bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  gap: 20px;
+}
+
+.form__input {
+  width: 100%;
+  font: inherit;
+  background-color: #112240;
+  border: 2px solid var(--primary-color);
+  color: var(--secondary-color);
+  padding: 15px;
+  border-radius: 10px;
+  filter: none;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form__input::placeholder {
+  color: var(--text-color);
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: #64ffda;
+  box-shadow: 0px 5px 20px rgba(100, 255, 218, 0.3);
+}
+
+
+.form__button {
+  font: inherit;
+  font-weight: 800;
+  color: var(--background-color);
+  background-color: var(--primary-color);
+  padding: 15px 30px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form__button:hover {
+  background-color: #58E1D5;
+  transform: translateY(-3px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  body {
+    padding: 0 3vw;
+  }
+
+  .main-list {
+    gap: 20px;
+  }
+
+  .list-item__link {
+    font-size: 1rem;
+  }
+
+  .home__title {
+    letter-spacing: 0.1em;
+  }
+
+  .info-block {
+    flex-direction: column;
+  }
+
+  .info-block__text {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .skills-list {
+    gap: 30px;
+  }
+}
